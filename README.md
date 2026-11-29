@@ -126,3 +126,18 @@ npm run start
 ```
 
 Or connect the repo to [Vercel](https://vercel.com) for automatic deploys.
+
+## Smart home kiosk (/smart-home)
+
+Run Home Assistant on an always-on computer on your home network. Add the Alexa Devices integration for Echo speakers and the native integrations for your light and plug brands. Optionally use Alexa Media Player extended discovery (unofficial, may break). See https://www.home-assistant.io/integrations/alexa_devices/ and https://github.com/alandtse/alexa_media_player.
+
+Set server-only variables in .env.local:
+
+```env
+HOME_ASSISTANT_URL=http://homeassistant.local:8123
+HOME_ASSISTANT_TOKEN=your_long_lived_access_token
+SMART_HOME_ACCESS_KEY=replace_with_random_secret_at_least_24_characters
+SMART_HOME_ENTITIES=light.bedroom,switch.bedroom_plug,media_player.echo_dot
+```
+
+Replace entity IDs with your actual IDs from Home Assistant. Do not commit credentials. Use a random key (for example openssl rand -hex 32), HTTPS and a private network or authenticated VPN; do not publicly expose Home Assistant or run controls over untrusted HTTP. A Vercel deployment cannot ordinarily reach your private LAN; run this Next.js app locally for this feature. Restart the app after configuration, visit /smart-home, and enter the dashboard key. The key stays in page memory only. Lights and switches support on/off; speakers are status-only. The list refreshes every 15 seconds. No subscription is required. The ES5 script and server-rendered shell avoid React hydration for old Safari. Physical iPad and live device testing are still required.
