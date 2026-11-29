@@ -60,7 +60,7 @@ function Legacy({ data, onRefresh, loading }: { data: DashboardData; onRefresh: 
       <span>MBTA</span><span>YouTube Music</span><span>Weather</span>
       <span>Updated {data.lastUpdated ? new Date(data.lastUpdated).toLocaleTimeString() : "—"}</span>
       <button onClick={onRefresh} disabled={loading}>{loading ? "Updating..." : "Refresh"}</button>
-      <a href="https://rent683.vercel.app">💰 Rent</a><Link href="/crypto">₿ Crypto</Link><Link href="/stocks">📈 Stocks</Link>
+      <a href="https://rent683.vercel.app">💰 Rent</a><Link href="/crypto">₿ Crypto</Link><Link href="/stocks">📈 Stocks</Link><a href="/smart-home">Smart Home</a>
     </div>
   </div>;
 }
@@ -86,7 +86,7 @@ export default function DashboardClient({ initialData }: Props) {
       <div className="h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 flex flex-col">
         <div className="h-[15vh] mb-4"><WeatherCard weather={data.weather || null} /></div>
         <div className="flex gap-4 flex-1 min-h-0"><div className="flex-[2]"><TransitCard stops={data.mbta || []} alerts={data.alerts || []} /></div><div className="flex-1"><YouTubeMusicCard /></div></div>
-        <div className="mt-2"><button onClick={refetch} disabled={loading}><RefreshCw className="w-3 h-3 inline" /> {loading ? "Refreshing..." : "Refresh"}</button></div>
+        <div className="mt-2"><button onClick={refetch} disabled={loading}><RefreshCw className="w-3 h-3 inline" /> {loading ? "Refreshing..." : "Refresh"}</button> <a href="/smart-home" className="ml-4 underline">Smart Home</a></div>
       </div>
     </div>
   </>;
