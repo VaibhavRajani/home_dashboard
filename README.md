@@ -126,3 +126,19 @@ npm run start
 ```
 
 Or connect the repo to [Vercel](https://vercel.com) for automatic deploys.
+
+## Smart home kiosk (/smart-home)
+
+Experimental direct Alexa cloud integration for US Amazon accounts. No local server or Home Assistant is required. It uses undocumented Phoenix endpoints, which may change or reject cookie authentication. This is not a production-verified integration.
+
+Configure server-only environment variables in Vercel or .env.local:
+
+```env
+ALEXA_COOKIE=your_authenticated_alexa_session_cookie
+ALEXA_CSRF=matching_csrf_value
+SMART_HOME_ACCESS_KEY=replace_with_random_secret_at_least_24_characters
+```
+
+Obtain a valid Alexa web session locally using the authentication workflow documented by https://github.com/Apollon77/alexa-cookie (never share credentials or commit session data). Use the localCookie and matching csrf from the session if available. Redeploy after setting or replacing secrets. Session renewal is manual in this initial version; some accounts may require additional authentication not implemented here.
+
+Open /smart-home and enter the dashboard access key. Compatible lights and plugs are discovered automatically, with on/off and brightness status where available. Echo controls, color changes, brightness adjustment, routines and automatic renewal are not implemented. The ES5 interface polls every minute. Use HTTPS and a strong random access key. Live Alexa, Vercel and physical iPad testing are required before merging.
