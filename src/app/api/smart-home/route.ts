@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { getSmartDevices, setSmartDevice } from "@/lib/services/smart-home";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 function authorized(request: NextRequest) {
@@ -19,7 +20,7 @@ function json(value: object, status = 200) {
 export async function GET(request: NextRequest) {
   if (!authorized(request)) return json({ error: "Enter your dashboard access key." }, 401);
   try { return json({ devices: await getSmartDevices() }); }
-  catch { return json({ error: "Home Assistant unavailable. Check configuration and connection." }, 503); }
+  catch { return json({ error: "Alexa unavailable. Check session configuration." }, 503); }
 }
 
 export async function POST(request: NextRequest) {
