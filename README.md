@@ -129,15 +129,16 @@ Or connect the repo to [Vercel](https://vercel.com) for automatic deploys.
 
 ## Smart home kiosk (/smart-home)
 
-Run Home Assistant on an always-on computer on your home network. Add the Alexa Devices integration for Echo speakers and the native integrations for your light and plug brands. Optionally use Alexa Media Player extended discovery (unofficial, may break). See https://www.home-assistant.io/integrations/alexa_devices/ and https://github.com/alandtse/alexa_media_player.
+Experimental direct Alexa cloud integration for US Amazon accounts. No local server or Home Assistant is required. It uses undocumented Phoenix endpoints, which may change or reject cookie authentication. This is not a production-verified integration.
 
-Set server-only variables in .env.local:
+Configure server-only environment variables in Vercel or .env.local:
 
 ```env
-HOME_ASSISTANT_URL=http://homeassistant.local:8123
-HOME_ASSISTANT_TOKEN=your_long_lived_access_token
+ALEXA_COOKIE=your_authenticated_alexa_session_cookie
+ALEXA_CSRF=matching_csrf_value
 SMART_HOME_ACCESS_KEY=replace_with_random_secret_at_least_24_characters
-SMART_HOME_ENTITIES=light.bedroom,switch.bedroom_plug,media_player.echo_dot
 ```
 
-Replace entity IDs with your actual IDs from Home Assistant. Do not commit credentials. Use a random key (for example openssl rand -hex 32), HTTPS and a private network or authenticated VPN; do not publicly expose Home Assistant or run controls over untrusted HTTP. A Vercel deployment cannot ordinarily reach your private LAN; run this Next.js app locally for this feature. Restart the app after configuration, visit /smart-home, and enter the dashboard key. The key stays in page memory only. Lights and switches support on/off; speakers are status-only. The list refreshes every 15 seconds. No subscription is required. The ES5 script and server-rendered shell avoid React hydration for old Safari. Physical iPad and live device testing are still required.
+Obtain a valid Alexa web session locally using the authentication workflow documented by https://github.com/Apollon77/alexa-cookie (never share credentials or commit session data). Use the localCookie and matching csrf from the session if available. Redeploy after setting or replacing secrets. Session renewal is manual in this initial version; some accounts may require additional authentication not implemented here.
+
+Open /smart-home and enter the dashboard access key. Compatible lights and plugs are discovered automatically, with on/off and brightness status where available. Echo controls, color changes, brightness adjustment, routines and automatic renewal are not implemented. The ES5 interface polls every minute. Use HTTPS and a strong random access key. Live Alexa, Vercel and physical iPad testing are required before merging.
