@@ -10,7 +10,7 @@
     var xhr = new XMLHttpRequest();
     var current = generation;
     xhr.open(method, "/api/smart-home", true);
-    xhr.timeout = 15000;
+    xhr.timeout = 30000;
     xhr.setRequestHeader("X-Smart-Home-Key", key);
     xhr.setRequestHeader("Content-Type", "application/json");
     xhr.onload = function () {
@@ -62,7 +62,7 @@
       });
       section.appendChild(grid); list.appendChild(section);
     });
-    status.textContent = devices.length ? "Connected · Updated " + new Date().toLocaleTimeString() : "No configured devices found.";
+    status.textContent = devices.length ? "Connected · Updated " + new Date().toLocaleTimeString() : "No compatible Alexa devices found.";
   }
   function refresh() {
     if (!key || busy) return;
@@ -83,5 +83,5 @@
   document.getElementById("smart-lock").onclick = function() {
     generation++; key = ""; busy = false; list.textContent = ""; count.textContent = "—"; form.style.display = ""; status.textContent = "Controls locked.";
   };
-  window.setInterval(refresh, 15000);
+  window.setInterval(refresh, 60000);
 }());
