@@ -19,7 +19,7 @@ export default function SmartHomePage() {
       <button type="submit">Connect</button>
     </form>
     <div id="smart-devices" />
-    <footer className="smart-footer"><span>Powered by Home Assistant</span><button id="smart-lock" type="button">Lock controls</button></footer>
+    <footer className="smart-footer"><span>Powered by Alexa Cloud · Experimental</span><button id="smart-lock" type="button">Lock controls</button></footer>
     <noscript>JavaScript must be enabled for device controls.</noscript>
     {/* Independent ES5 script does not require React hydration on iOS 10. */}
     {/* eslint-disable-next-line @next/next/no-sync-scripts */}
